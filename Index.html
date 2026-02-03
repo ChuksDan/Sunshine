@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Message for Chichetaram</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ffafbd, #ffc3a0);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 400px;
+            width: 85%;
+            position: relative;
+        }
+        h1 { color: #d63384; font-size: 1.5rem; }
+        p { color: #555; line-height: 1.6; }
+        .btn {
+            background: #ff4b6e;
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            margin-top: 15px;
+            transition: 0.3s;
+        }
+        .btn:hover { background: #e03a5c; transform: scale(1.05); }
+        .hidden { display: none; }
+        #no-btn { background: #aaa; position: absolute; }
+    </style>
+</head>
+<body>
+
+<div class="card" id="main-card">
+    <div id="step1">
+        <h1>Hi Sunshine! ✨</h1>
+        <p>I built this little page just for you. Ready for a few quick questions?</p>
+        <button class="btn" onclick="showStep(2)">Yes, I'm ready!</button>
+    </div>
+
+    <div id="step2" class="hidden">
+        <h1>Question #1</h1>
+        <p>On a scale of 1 to 10, how much do you think I adore you? (Hint: 10 isn't high enough!)</p>
+        <button class="btn" onclick="showStep(3)">Off the charts! ❤️</button>
+    </div>
+
+    <div id="step3" class="hidden">
+        <h1>Question #2</h1>
+        <p>Who is the prettiest girl in the world? (It starts with C and ends with Chichetaram!)</p>
+        <button class="btn" onclick="showStep(4)">Obviously me! 💅</button>
+    </div>
+
+    <div id="step4" class="hidden">
+        <h1 style="font-size: 2rem;">💖</h1>
+        <p>To the most beautiful girl in the world and my Sunshine <strong>Chichetaram</strong>...</p>
+        <h2>Will you be my Valentine?</h2>
+        <button class="btn" onclick="finish()">YES!</button>
+        <button class="btn" id="no-btn" onmouseover="moveButton()">No</button>
+    </div>
+
+    <div id="final" class="hidden">
+        <h1>YAY! ❤️</h1>
+        <p>You've made me the happiest person ever, Chichetaram. I can't wait to celebrate with you!</p>
+        <div style="font-size: 3rem;">🌹🌹🌹</div>
+    </div>
+</div>
+
+<script>
+    function showStep(step) {
+        document.querySelectorAll('.card > div').forEach(div => div.classList.add('hidden'));
+        document.getElementById('step' + step).classList.remove('hidden');
+    }
+
+    function moveButton() {
+        const btn = document.getElementById('no-btn');
+        const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+        const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+        btn.style.left = x + 'px';
+        btn.style.top = y + 'px';
+    }
+
+    function finish() {
+        document.querySelectorAll('.card > div').forEach(div => div.classList.add('hidden'));
+        document.getElementById('final').classList.remove('hidden');
+        document.getElementById('no-btn').style.display = 'none';
+    }
+</script>
+
+</body>
+</html>
